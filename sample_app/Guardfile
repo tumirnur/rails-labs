@@ -1,0 +1,13 @@
+guard :minitest, spring: "bundle exec spring rails test", all_on_start: false do
+  watch(%r{\Atest/.*_test\.rb\z})
+  watch("test/test_helper.rb") { "test" }
+  watch("config/routes.rb") { "test" }
+  watch("app/views/layouts/application.html.erb") { "test" }
+  watch("app/helpers/application_helper.rb") { "test" }
+  watch(%r{\Aapp/controllers/([^/]+)_controller\.rb\z}) do |matches|
+    "test/controllers/#{matches[1]}_controller_test.rb"
+  end
+  watch(%r{\Aapp/views/([^/]+)/.*\.html\.erb\z}) do |matches|
+    "test/controllers/#{matches[1]}_controller_test.rb"
+  end
+end

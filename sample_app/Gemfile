@@ -38,3 +38,13 @@ group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
 end
+
+group :development do
+  gem "guard", "~> 2.21", require: false
+  gem "guard-minitest", "~> 3.0", require: false
+  gem "spring", "~> 4.7", require: false
+end
+
+group :test do
+  gem "minitest-reporters", "~> 1.8", require: false
+end
