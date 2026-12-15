@@ -1,0 +1,202 @@
+Home и Help после генерации и обновления представлений
+Running 2 tests in a single process (parallelization threshold is 50)
+Run options: --seed 40393
+
+# Running:
+
+..
+
+Finished in 0.057949s, 34.5131 runs/s, 34.5131 assertions/s.
+2 runs, 2 assertions, 0 failures, 0 errors, 0 skips
+
+About. Красный тест до добавления маршрута
+Running 3 tests in a single process (parallelization threshold is 50)
+Run options: --seed 25059
+
+# Running:
+
+.E
+
+Error:
+StaticPagesControllerTest#test_should_get_about:
+NameError: undefined local variable or method 'static_pages_about_url' for an instance of StaticPagesControllerTest
+    test/controllers/static_pages_controller_test.rb:15:in 'block in <class:StaticPagesControllerTest>'
+
+bin/rails test test/controllers/static_pages_controller_test.rb:14
+
+.
+
+Finished in 0.057421s, 52.2457 runs/s, 34.8305 assertions/s.
+3 runs, 2 assertions, 0 failures, 1 errors, 0 skips
+
+About. Красный тест до добавления шаблона
+Running 3 tests in a single process (parallelization threshold is 50)
+Run options: --seed 34621
+
+# Running:
+
+F
+
+Failure:
+StaticPagesControllerTest#test_should_get_about [test/controllers/static_pages_controller_test.rb:16]:
+Expected response to be a <2XX: success>, but was a <406: Not Acceptable>
+
+bin/rails test test/controllers/static_pages_controller_test.rb:14
+
+..
+
+Finished in 0.135219s, 22.1862 runs/s, 22.1862 assertions/s.
+3 runs, 3 assertions, 1 failures, 0 errors, 0 skips
+
+About. Зелёный тест после добавления шаблона
+Running 3 tests in a single process (parallelization threshold is 50)
+Run options: --seed 34932
+
+# Running:
+
+...
+
+Finished in 0.059114s, 50.7494 runs/s, 50.7494 assertions/s.
+3 runs, 3 assertions, 0 failures, 0 errors, 0 skips
+
+Заголовки. Красные тесты
+Running 3 tests in a single process (parallelization threshold is 50)
+Run options: --seed 20087
+
+# Running:
+
+F
+
+Failure:
+StaticPagesControllerTest#test_should_get_about [test/controllers/static_pages_controller_test.rb:19]:
+--- expected
++++ actual
+@@ -1 +1 @@
+-"About | Ruby on Rails Tutorial Sample App"
++"Sample App"
+.
+Expected 0 to be >= 1.
+
+bin/rails test test/controllers/static_pages_controller_test.rb:16
+
+F
+
+Failure:
+StaticPagesControllerTest#test_should_get_home [test/controllers/static_pages_controller_test.rb:7]:
+--- expected
++++ actual
+@@ -1 +1 @@
+-"Home | Ruby on Rails Tutorial Sample App"
++"Sample App"
+.
+Expected 0 to be >= 1.
+
+bin/rails test test/controllers/static_pages_controller_test.rb:4
+
+F
+
+Failure:
+StaticPagesControllerTest#test_should_get_help [test/controllers/static_pages_controller_test.rb:13]:
+--- expected
++++ actual
+@@ -1 +1 @@
+-"Help | Ruby on Rails Tutorial Sample App"
++"Sample App"
+.
+Expected 0 to be >= 1.
+
+bin/rails test test/controllers/static_pages_controller_test.rb:10
+
+
+
+Finished in 0.085683s, 35.0128 runs/s, 105.0383 assertions/s.
+3 runs, 9 assertions, 3 failures, 0 errors, 0 skips
+
+Заголовки. Зелёные тесты после добавления HTML
+Running 3 tests in a single process (parallelization threshold is 50)
+Run options: --seed 19759
+
+# Running:
+
+...
+
+Finished in 0.056543s, 53.0570 runs/s, 159.1709 assertions/s.
+3 runs, 9 assertions, 0 failures, 0 errors, 0 skips
+
+Заголовки. После переноса общей разметки в ERB-макет
+Running 3 tests in a single process (parallelization threshold is 50)
+Run options: --seed 64530
+
+# Running:
+
+...
+
+Finished in 0.057638s, 52.0490 runs/s, 156.1470 assertions/s.
+3 runs, 9 assertions, 0 failures, 0 errors, 0 skips
+
+Итоговый прогон основной работы
+Running 4 tests in a single process (parallelization threshold is 50)
+Started with run options --seed 32958
+
+
+Progress: |====================================================================|
+
+Finished in 0.15589s
+4 tests, 14 assertions, 0 failures, 0 errors, 0 skips
+
+Маршруты основной работы
+Prefix Verb URI Pattern                   Controller#Action
+ static_pages_home GET  /static_pages/home(.:format)  static_pages#home
+ static_pages_help GET  /static_pages/help(.:format)  static_pages#help
+static_pages_about GET  /static_pages/about(.:format) static_pages#about
+              root GET  /                             static_pages#home
+
+Упражнение 3.1. Тесты после добавления setup
+Running 4 tests in a single process (parallelization threshold is 50)
+Started with run options --seed 22887
+
+
+Progress: |====================================================================|
+
+Finished in 0.17104s
+4 tests, 14 assertions, 0 failures, 0 errors, 0 skips
+
+Упражнение 3.2. Красный тест до добавления Contact
+Running 5 tests in a single process (parallelization threshold is 50)
+Started with run options --seed 20528
+
+
+Progress: |======================================================ERROR StaticPagesControllerTest#test_should_get_contact (0.17s)
+Minitest::UnexpectedError:         NameError: undefined local variable or method 'static_pages_contact_url' for an instance of StaticPagesControllerTest
+            test/controllers/static_pages_controller_test.rb:34:in 'block in <class:StaticPagesControllerTest>'
+
+==============|
+
+Finished in 0.18553s
+5 tests, 14 assertions, 0 failures, 1 errors, 0 skips
+
+Упражнение 3.2. Итоговый прогон с Contact
+Running 5 tests in a single process (parallelization threshold is 50)
+Started with run options --seed 11093
+
+
+Progress: |====================================================================|
+
+Finished in 0.18416s
+5 tests, 17 assertions, 0 failures, 0 errors, 0 skips
+
+Проверка страниц основной работы в Chromium
+GET / → 200, <title>Home | Ruby on Rails Tutorial Sample App</title>
+GET /static_pages/help → 200, <title>Help | Ruby on Rails Tutorial Sample App</title>
+GET /static_pages/about → 200, <title>About | Ruby on Rails Tutorial Sample App</title>
+
+Проверка Contact в Chromium
+GET /static_pages/contact → 200, <title>Contact | Ruby on Rails Tutorial Sample App</title>
+
+Guard. Изменение шаблона Home при запуске с --force-polling
+17:40:45 - INFO - Guard::Minitest 3.0.0 is running, with Minitest::Unit 6.1.0!
+17:40:45 - INFO - Guard is now watching at 'sample_app'
+17:40:47 - INFO - Running: test/controllers/static_pages_controller_test.rb
+Running via Spring preloader in process 10064
+4 tests, 14 assertions, 0 failures, 0 errors, 0 skips
+17:40:49 - INFO - Running: test/controllers/static_pages_controller_test.rb

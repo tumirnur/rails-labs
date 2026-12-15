@@ -1,0 +1,59 @@
+Красные тесты. В заголовке ещё присутствует Home
+Running 4 tests in a single process (parallelization threshold is 50)
+Started with run options --seed 16151
+
+
+Progress: | FAIL StaticPagesControllerTest#test_should_route_root_to_home (0.10s)
+        --- expected
+        +++ actual
+        @@ -1 +1 @@
+        -"Ruby on Rails Tutorial Sample App"
+        +"Home | Ruby on Rails Tutorial Sample App"
+        .
+        Expected 0 to be >= 1.
+        test/controllers/static_pages_controller_test.rb:26:in 'block in <class:StaticPagesControllerTest>'
+
+================================== FAIL StaticPagesControllerTest#test_should_get_home (0.14s)
+        --- expected
+        +++ actual
+        @@ -1 +1 @@
+        -"Ruby on Rails Tutorial Sample App"
+        +"Home | Ruby on Rails Tutorial Sample App"
+        .
+        Expected 0 to be >= 1.
+        test/controllers/static_pages_controller_test.rb:7:in 'block in <class:StaticPagesControllerTest>'
+
+==================================|
+
+Finished in 0.17160s
+4 tests, 14 assertions, 2 failures, 0 errors, 0 skips
+
+Зелёные тесты. Макет вызывает full_title, Home выводит базовый заголовок
+Running 4 tests in a single process (parallelization threshold is 50)
+Started with run options --seed 29506
+
+
+Progress: |====================================================================|
+
+Finished in 0.15371s
+4 tests, 14 assertions, 0 failures, 0 errors, 0 skips
+
+Проверка страниц в Chromium
+GET / → 200, <title>Ruby on Rails Tutorial Sample App</title>
+GET /static_pages/help → 200, <title>Help | Ruby on Rails Tutorial Sample App</title>
+
+Локальная проверка production после компиляции ресурсов
+[f84a2f64-cafa-4d92-b6e5-55816e154ea8] Started GET "/" for  at 2026-12-15 17:41:38 +0300
+[f84a2f64-cafa-4d92-b6e5-55816e154ea8] Processing by StaticPagesController#home as HTML
+[f84a2f64-cafa-4d92-b6e5-55816e154ea8]   Rendered layout layouts/application.html.erb (Duration: 4.1ms | GC: 0.0ms)
+[f84a2f64-cafa-4d92-b6e5-55816e154ea8] Completed 200 OK in 9ms (Views: 4.7ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+production GET /: HTTP 200, expected title and compiled CSS
+
+Выполнение упражнений 4.6
+string_shuffle("foobar") => "oforba"
+String#shuffle("foobar") => "roaofb"
+params[:father][:first] => "Алексей"
+params[:mother][:last] => "Иванова"
+params[:child][:first] => "Анна"
+Hash#merge => {"a" => 100, "b" => 300}
+Исходный хэш => {"a" => 100, "b" => 200}

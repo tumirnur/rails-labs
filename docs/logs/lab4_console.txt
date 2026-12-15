@@ -1,0 +1,125 @@
+$ bin/rails console
+Loading development environment (Rails 8.1.4.1)
+Switch to inspect mode.
+17 + 42 # Сложение целых чисел
+59
+first_name = "Michael"
+"Michael"
+last_name = "Hartl"
+"Hartl"
+first_name + " " + last_name
+"Michael Hartl"
+"#{first_name} #{last_name}"
+"Michael Hartl"
+'#{first_name}'
+"\#{first_name}"
+puts "foo"
+foo
+nil
+print "foo\n"
+foo
+nil
+["foobar".length, "".empty?, "foobar".include?("foo")]
+[6, true, true]
+[nil.nil?, nil.to_s.empty?, !!nil, !!0]
+[true, true, false, true]
+["".empty? && "foo".empty?, "".empty? || "foo".empty?, !"foo".empty?]
+[false, true, true]
+def string_message(str = '')
+    if str.empty?
+        "It's an empty string!"
+      else
+        "The string is nonempty."
+      end
+  end
+:string_message
+string_message
+"It's an empty string!"
+string_message("foobar")
+"The string is nonempty."
+ApplicationController.helpers.full_title
+"Ruby on Rails Tutorial Sample App"
+ApplicationController.helpers.full_title("Help")
+"Help | Ruby on Rails Tutorial Sample App"
+"foo bar     baz".split
+["foo", "bar", "baz"]
+numbers = [42, 8, 17]
+[42, 8, 17]
+[numbers[0], numbers.second, numbers[-1]]
+[42, 8, 17]
+numbers.sort
+[8, 17, 42]
+numbers.sort!
+[8, 17, 42]
+numbers
+[8, 17, 42]
+numbers << 7
+[8, 17, 42, 7]
+numbers.join(", ")
+"8, 17, 42, 7"
+(0..9).to_a[2..-1]
+[2, 3, 4, 5, 6, 7, 8, 9]
+(1..5).each { |number| puts 2 * number }
+2
+4
+6
+8
+10
+1..5
+(1..5).map { |number| number**2 }
+[1, 4, 9, 16, 25]
+%w[A B C].map(&:downcase)
+["a", "b", "c"]
+('a'..'z').to_a.shuffle.first(8).join
+"pvyckfsg"
+"first_name".class
+String
+:first_name.class
+Symbol
+profile = { name: { first: "Michael", last: "Hartl" }, email: "user@example.com" }
+{name: {first: "Michael", last: "Hartl"}, email: "user@example.com"}
+profile[:name][:first]
+"Michael"
+profile.each { |key, value| p [key, value] }; nil
+[:name, {first: "Michael", last: "Hartl"}]
+[:email, "user@example.com"]
+nil
+ApplicationController.helpers.stylesheet_link_tag(:app, "data-turbo-track": "reload")
+"<link rel=\"stylesheet\" href=\"/assets/application-8b441ae0.css\" data-turbo-track=\"reload\" />"
+[String.new, String.superclass, Object.superclass, BasicObject.superclass]
+["", Object, BasicObject, nil]
+class Word < String
+    def palindrome?
+        self == reverse
+      end
+  end
+:palindrome?
+[Word.new("deified").palindrome?, Word.new("foobar").palindrome?]
+[true, false]
+class String
+    def palindrome?
+        self == reverse
+      end
+  end
+:palindrome?
+["racecar".palindrome?, "onomatopoeia".palindrome?]
+[true, false]
+[StaticPagesController.superclass, ApplicationController.superclass]
+[ApplicationController, ActionController::Base]
+StaticPagesController.action_methods.to_a.sort
+["about", "help", "home"]
+require "./example_user"
+true
+example = User.new
+#<User:0x0000000126f6b090 @email=nil, @name=nil>
+example.name
+nil
+example.name = "Example User"
+"Example User"
+example.email = "user@example.com"
+"user@example.com"
+example.formatted_email
+"Example User <user@example.com>"
+User.new(name: "Michael Hartl", email: "mhartl@example.com").formatted_email
+"Michael Hartl <mhartl@example.com>"
+exit

@@ -11,3 +11,7 @@ bin/rails server
 ```
 
 Приложение доступно на http://localhost:3000. Для запуска тестов выполните `bin/rails test`.
+
+Guard запускает тесты при изменении кода и шаблонов. Запустите `bundle exec guard --force-polling` из каталога `sample_app`.
+
+Глава 3 заканчивается на ветке `static-pages`, а упражнения с Contact находятся в `static-pages-exercises`. В `main` добавлен хелпер заголовков из главы 4.
