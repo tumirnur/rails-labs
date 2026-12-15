@@ -18,4 +18,11 @@ class StaticPagesControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "title", "About | Ruby on Rails Tutorial Sample App"
   end
+
+  test "should route root to home" do
+    get root_url
+    assert_response :success
+    assert_select "h1", "Sample App"
+    assert_select "title", "Home | Ruby on Rails Tutorial Sample App"
+  end
 end
