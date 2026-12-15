@@ -1,125 +1,197 @@
+4.2.1–4.2.3. Комментарии, строки, сообщения объектам
 $ bin/rails console
 Loading development environment (Rails 8.1.4.1)
-Switch to inspect mode.
-17 + 42 # Сложение целых чисел
-59
-first_name = "Michael"
-"Michael"
-last_name = "Hartl"
-"Hartl"
-first_name + " " + last_name
-"Michael Hartl"
-"#{first_name} #{last_name}"
-"Michael Hartl"
-'#{first_name}'
-"\#{first_name}"
-puts "foo"
-foo
-nil
-print "foo\n"
-foo
-nil
-["foobar".length, "".empty?, "foobar".include?("foo")]
-[6, true, true]
-[nil.nil?, nil.to_s.empty?, !!nil, !!0]
-[true, true, false, true]
-["".empty? && "foo".empty?, "".empty? || "foo".empty?, !"foo".empty?]
-[false, true, true]
-def string_message(str = '')
-    if str.empty?
-        "It's an empty string!"
-      else
-        "The string is nonempty."
-      end
-  end
-:string_message
-string_message
-"It's an empty string!"
-string_message("foobar")
-"The string is nonempty."
-ApplicationController.helpers.full_title
-"Ruby on Rails Tutorial Sample App"
-ApplicationController.helpers.full_title("Help")
-"Help | Ruby on Rails Tutorial Sample App"
-"foo bar     baz".split
-["foo", "bar", "baz"]
-numbers = [42, 8, 17]
-[42, 8, 17]
-[numbers[0], numbers.second, numbers[-1]]
-[42, 8, 17]
-numbers.sort
-[8, 17, 42]
-numbers.sort!
-[8, 17, 42]
-numbers
-[8, 17, 42]
-numbers << 7
-[8, 17, 42, 7]
-numbers.join(", ")
-"8, 17, 42, 7"
-(0..9).to_a[2..-1]
-[2, 3, 4, 5, 6, 7, 8, 9]
-(1..5).each { |number| puts 2 * number }
+>> 17 + 42 # Сложение целых чисел
+=> 59
+>> "foo" + "bar"
+=> "foobar"
+>> name = "Michael"
+=> "Michael"
+>> "#{name} Hartl"
+=> "Michael Hartl"
+>> '#{name} Hartl'
+=> "\#{name} Hartl"
+>> puts "С новой строкой"
+С новой строкой
+=> nil
+>> print "A"; print "B\n"; nil
+AB
+=> nil
+>> value = "foobar"
+=> "foobar"
+>> [value.length, value.empty?, value.include?("foo")]
+=> [6, false, true]
+>> [nil.nil?, nil.to_s.empty?, !!nil, !!0]
+=> [true, true, false, true]
+>> begin; nil.empty?; rescue NoMethodError => error; error.class; end
+=> NoMethodError
+>> [true && false, true || false, !false]
+=> [false, true, true]
+
+4.2.4–4.2.5. Методы и хелпер заголовка
+$ bin/rails console
+Loading development environment (Rails 8.1.4.1)
+>> def string_message(text = "")
+?>   if text.empty?
+?>     "It's an empty string!"
+?>   else
+?>     "The string is nonempty."
+?>   end
+?> end
+=> :string_message
+>> string_message
+=> "It's an empty string!"
+>> string_message("foobar")
+=> "The string is nonempty."
+>> helpers = ApplicationController.helpers
+=>
+#<ActionView::Base:0x00000001268775b8
+...
+>> helpers.full_title
+=> "Ruby on Rails Tutorial Sample App"
+>> helpers.full_title("Help")
+=> "Help | Ruby on Rails Tutorial Sample App"
+
+4.3.1–4.3.2. Массивы, диапазоны, блоки
+$ bin/rails console
+Loading development environment (Rails 8.1.4.1)
+>> "foo bar     baz".split
+=> ["foo", "bar", "baz"]
+>> numbers = [42, 8, 17]
+=> [42, 8, 17]
+>> [numbers[0], numbers.second, numbers[-1]]
+=> [42, 8, 17]
+>> [numbers.sort, numbers]
+=> [[8, 17, 42], [42, 8, 17]]
+>> numbers.sort!
+=> [8, 17, 42]
+>> numbers << 7
+=> [8, 17, 42, 7]
+>> numbers.join(", ")
+=> "8, 17, 42, 7"
+>> (0..9).to_a[2..-1]
+=> [2, 3, 4, 5, 6, 7, 8, 9]
+>> (1..5).each { |number| puts number * 2 }
 2
 4
 6
 8
 10
-1..5
-(1..5).map { |number| number**2 }
-[1, 4, 9, 16, 25]
-%w[A B C].map(&:downcase)
-["a", "b", "c"]
-('a'..'z').to_a.shuffle.first(8).join
-"pvyckfsg"
-"first_name".class
-String
-:first_name.class
-Symbol
-profile = { name: { first: "Michael", last: "Hartl" }, email: "user@example.com" }
-{name: {first: "Michael", last: "Hartl"}, email: "user@example.com"}
-profile[:name][:first]
-"Michael"
-profile.each { |key, value| p [key, value] }; nil
+=> 1..5
+>> (1..5).map { |number| number**2 }
+=> [1, 4, 9, 16, 25]
+>> %w[A B C].map(&:downcase)
+=> ["a", "b", "c"]
+>> ('a'..'z').to_a.shuffle.first(8).join
+=> "ufrwexsm"
+
+4.3.3–4.3.4. Хэши, символы, подключение CSS
+$ bin/rails console
+Loading development environment (Rails 8.1.4.1)
+>> ["name".class, :name.class]
+=> [String, Symbol]
+>> user = { "name" => "Michael", email: "user@example.com" }
+=> {"name" => "Michael", email: "user@example.com"}
+>> user["name"]
+=> "Michael"
+>> user[:email]
+=> "user@example.com"
+>> profile = { name: { first: "Michael", last: "Hartl" } }
+=> {name: {first: "Michael", last: "Hartl"}}
+>> profile[:name][:first]
+=> "Michael"
+>> profile.each { |key, value| p [key, value] }; nil
 [:name, {first: "Michael", last: "Hartl"}]
-[:email, "user@example.com"]
-nil
-ApplicationController.helpers.stylesheet_link_tag(:app, "data-turbo-track": "reload")
-"<link rel=\"stylesheet\" href=\"/assets/application-8b441ae0.css\" data-turbo-track=\"reload\" />"
-[String.new, String.superclass, Object.superclass, BasicObject.superclass]
-["", Object, BasicObject, nil]
-class Word < String
-    def palindrome?
-        self == reverse
-      end
-  end
-:palindrome?
-[Word.new("deified").palindrome?, Word.new("foobar").palindrome?]
-[true, false]
-class String
-    def palindrome?
-        self == reverse
-      end
-  end
-:palindrome?
-["racecar".palindrome?, "onomatopoeia".palindrome?]
-[true, false]
-[StaticPagesController.superclass, ApplicationController.superclass]
-[ApplicationController, ActionController::Base]
-StaticPagesController.action_methods.to_a.sort
-["about", "help", "home"]
-require "./example_user"
-true
-example = User.new
-#<User:0x0000000126f6b090 @email=nil, @name=nil>
-example.name
-nil
-example.name = "Example User"
-"Example User"
-example.email = "user@example.com"
-"user@example.com"
-example.formatted_email
-"Example User <user@example.com>"
-User.new(name: "Michael Hartl", email: "mhartl@example.com").formatted_email
-"Michael Hartl <mhartl@example.com>"
-exit
+=> nil
+>> helpers = ApplicationController.helpers
+=>
+#<ActionView::Base:0x0000000122aa6ea0
+...
+>> html = helpers.stylesheet_link_tag(:app, { "data-turbo-track" => "reload" })
+=>
+"<link rel=\"stylesheet\" href=\"/assets/application-8b441ae0.css\" data-turbo-t...
+>> puts html; nil
+<link rel="stylesheet" href="/assets/application-8b441ae0.css" data-turbo-track="reload" />
+=> nil
+
+4.4.1–4.4.2. Конструкторы и прямое определение класса Word
+$ bin/rails console
+Loading development environment (Rails 8.1.4.1)
+>> s = String.new("foobar")
+=> "foobar"
+>> [s, s.class, s.class.superclass, Object.superclass, BasicObject.superclass]
+=> ["foobar", String, Object, BasicObject, nil]
+>> [Array.new([1, 3, 2]), Hash.new[:missing], Hash.new(0)[:missing]]
+=> [[1, 3, 2], nil, 0]
+>> class Word
+?>   def palindrome?(string)
+?>     string == string.reverse
+?>   end
+?> end
+=> :palindrome?
+>> word = Word.new
+=> #<Word:0x00000001227c6410>
+>> [word.palindrome?("foobar"), word.palindrome?("level")]
+=> [false, true]
+
+4.4.2–4.4.3. Наследование Word и переоткрытие String
+$ bin/rails console
+Loading development environment (Rails 8.1.4.1)
+>> class Word < String
+?>   def palindrome?
+?>     self == reverse
+?>   end
+?> end
+=> :palindrome?
+>> word = Word.new("level")
+=> "level"
+>> [word.class, word.class.superclass, word.length, word.palindrome?]
+=> [Word, String, 5, true]
+>> Word.new("foobar").palindrome?
+=> false
+>> begin; "level".palindrome?; rescue NoMethodError => error; error.class; end
+=> NoMethodError
+>> class String
+?>   def palindrome?
+?>     self == reverse
+?>   end
+?> end
+=> :palindrome?
+>> ["deified".palindrome?, "foobar".palindrome?]
+=> [true, false]
+
+4.4.3–4.4.4. blank? и контроллер Rails
+$ bin/rails console
+Loading development environment (Rails 8.1.4.1)
+>> ["".blank?, "   ".empty?, "   ".blank?, nil.blank?]
+=> [true, false, true, true]
+>> controller = StaticPagesController.new
+=> #<StaticPagesController:0x00000000002ff0>
+>> [controller.class, controller.class.superclass, ApplicationController.superclass]
+=> [StaticPagesController, ApplicationController, ActionController::Base]
+>> [ActionController::Base.superclass, ActionController::Metal.superclass]
+=> [ActionController::Metal, AbstractController::Base]
+>> controller.home
+=> nil
+>> controller.class.action_methods.to_a.sort
+=> ["about", "help", "home"]
+
+4.4.5. Временный класс User
+$ bin/rails console
+Loading development environment (Rails 8.1.4.1)
+>> require "./example_user"
+=> true
+>> example = User.new
+=> #<User:0x000000012691c608 @email=nil, @name=nil>
+>> [example.name, example.email]
+=> [nil, nil]
+>> example.name = "Example User"
+=> "Example User"
+>> example.email = "user@example.com"
+=> "user@example.com"
+>> example.formatted_email
+=> "Example User <user@example.com>"
+>> user = User.new(name: "Michael Hartl", email: "mhartl@example.com")
+=> #<User:0x000000012697ba18 @email="mhartl@example.com", @name="Michael Hartl">
+>> user.formatted_email
+=> "Michael Hartl <mhartl@example.com>"

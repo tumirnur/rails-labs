@@ -200,3 +200,44 @@ Guard. Изменение шаблона Home при запуске с --force-p
 Running via Spring preloader in process 10064
 4 tests, 14 assertions, 0 failures, 0 errors, 0 skips
 17:40:49 - INFO - Running: test/controllers/static_pages_controller_test.rb
+
+Повторная проверка окружения
+$ ruby -v
+ruby 4.0.9 (2026-10-23 revision 3e93b23afc) +PRISM [arm64-darwin25]
+$ bin/rails --version
+Rails 8.1.4.1
+$ bundle check
+The Gemfile's dependencies are satisfied
+
+Генерация StaticPages
+create  app/controllers/static_pages_controller.rb
+       route  get "static_pages/home"
+              get "static_pages/help"
+      invoke  erb
+      create    app/views/static_pages
+      create    app/views/static_pages/home.html.erb
+      create    app/views/static_pages/help.html.erb
+      invoke  test_unit
+      create    test/controllers/static_pages_controller_test.rb
+      invoke  helper
+      create    app/helpers/static_pages_helper.rb
+      invoke    test_unit
+
+About. Маршрут есть, действие ещё не создано
+Running 3 tests in a single process (parallelization threshold is 50)
+Run options: --seed 24669
+
+# Running:
+
+F
+
+Failure:
+StaticPagesControllerTest#test_should_get_about [test/controllers/static_pages_controller_test.rb:16]:
+Expected response to be a <2XX: success>, but was a <404: Not Found>
+
+bin/rails test test/controllers/static_pages_controller_test.rb:14
+
+..
+
+Finished in 0.149042s, 20.1286 runs/s, 20.1286 assertions/s.
+3 runs, 3 assertions, 1 failures, 0 errors, 0 skips
